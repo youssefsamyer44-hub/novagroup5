@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How a Webpage Works</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #1d4ed8 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 { margin: 0 0 10px; font-size: 1.75rem; }
+    p { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 600;
+      color: #082f49;
+      background: var(--accent);
+      cursor: pointer;
+    }
+
+    .stack-output {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+    }
+
+    .stack-output.is-visible { display: block; }
+    .stack-item + .stack-item { margin-top: 10px; }
+    .stack-label { font-weight: 700; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>How a Webpage Works</h1>
+    <p id="summary">Press the button to see what each core web technology does.</p>
+    <button id="toggle-btn" type="button">Show HTML, CSS &amp; JavaScript</button>
+
+    <section id="stack-output" class="stack-output" aria-live="polite">
+      <div class="stack-item"><span class="stack-label">HTML:</span> Structure—headings, text, buttons.</div>
+      <div class="stack-item"><span class="stack-label">CSS:</span> Styling—colors, fonts, spacing, layout.</div>
+      <div class="stack-item"><span class="stack-label">JavaScript:</span> Behavior—clicks, toggles, dynamic updates.</div>
+    </section>
+  </main>
+
+  <script>
+    const button = document.getElementById("toggle-btn");
+    const output = document.getElementById("stack-output");
+    const summary = document.getElementById("summary");
+    let shown = false;
+
+    button.addEventListener("click", () => {
+      shown = !shown;
+      output.classList.toggle("is-visible", shown);
+      summary.textContent = shown
+        ? "Here is what each layer does on this page:"
+        : "Press the button to see what each core web technology does.";
+      button.textContent = shown ? "Hide Breakdown" : "Show HTML, CSS & JavaScript";
+    });
+  </script>
+</body>
+</html>
